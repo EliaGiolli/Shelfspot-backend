@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ConfigService } from '@nestjs/config';
 
 // Validate runtime environment variables before the application starts
 export const envSchema = z.object({
@@ -12,3 +13,6 @@ export const envSchema = z.object({
 });
 
 export type EnvSchema = z.infer<typeof envSchema>;
+
+// Typed ConfigService alias based on the validated Zod schema
+export type AppConfigService = ConfigService<EnvSchema, true>;
