@@ -2,7 +2,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
-import { EnvSchema } from './src/config/env.schema.js';
+import { EnvSchema } from './config/env.schema.js';
 
 // Configure shared HTTP settings for both main.ts and e2e test suites
 export function configureApp(app: NestExpressApplication): void {

@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
-import { configureApp } from '../configure-app.js';
+import { configureApp } from './configure-app.js';
 import { EnvSchema } from './config/env.schema.js';
 
 async function bootstrap(): Promise<void> {
