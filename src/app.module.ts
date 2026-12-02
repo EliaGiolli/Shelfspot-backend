@@ -1,10 +1,19 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { ConfigModule } from '@nestjs/config';
+import { envSchema } from './config/env.schema.js';
+import { HealthModule } from './health/health.module.js';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      // Load test env file automatically when Jest sets NODE_ENV=test
+      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+      validate: (env) => envSchema.parse(env),
+    }),
+    HealthModule,
+  ],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
