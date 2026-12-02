@@ -7,6 +7,7 @@
 ![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
 ![Oxlint](https://img.shields.io/badge/Oxlint-5E6AD2?style=for-the-badge)
+[![CI](https://github.com/eliagiolli/Shelfspot-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/eliagiolli/Shelfspot-backend/actions/workflows/ci.yml)
 
 Backend service for **ShelfSpot**, built with NestJS, TypeScript, and PostgreSQL. The goal is to establish a clean architecture, strict runtime configuration validation, and reliable unit and end-to-end testing from the start.
 
@@ -48,6 +49,9 @@ npm run start:dev
 # Lint without auto-fixing (CI-safe)
 npm run lint:ci
 
+# Typecheck (if configured)
+npm run typecheck
+
 # Unit tests
 npm run test
 
@@ -55,20 +59,17 @@ npm run test
 npm run test:e2e
 ```
 
-## What's Covered So Far (Phase 1)
+## CI/CD
+
+Automated checks run via GitHub Actions in `.github/workflows/ci.yml` on `pull_request` and `push` events targeting `main`:
+
+- **Environment & Node setup:** Checks out the repository, sets up Node.js from `.nvmrc` with `npm` cache enabled, and injects non-secret dummy test environment variables at the job level.
+- **Verification pipeline:** Installs exact lockfile dependencies with `npm ci`, then runs `npm run lint:ci`, `npm run build`, and `npm test` (plus `npm run typecheck` if included in the workflow).
+- **PR workflow & branch protection:** Pull requests use `.github/pull_request_template.md`, and `main` is protected after the initial merge so changes require a PR and a green CI status check.
+
+## What's Covered So Far (Phase 1 & Phase 2)
 
 - Project setup with Node version pinning (`.nvmrc` and `engines`) and `lint:ci` script.
 - Centralized environment validation using `zod` and `ConfigModule`.
 - Shared application setup (`configureApp`) applying the `/api/v1` global prefix, `helmet`, `CORS`, and global `ValidationPipe`.
-- `HealthModule` exposing `GET /api/v1/health` returning `{ status: 'ok' }`.
-- Unit tests for `envSchema` and `HealthController`, plus E2E tests verifying `/api/v1/health` (`200`) and unprefixed `/health` (`404`).
-
-## Deferred to v2 / Later Phases
-
-- **Dedicated health-check library (`@nestjs/terminus`):** Kept minimal in Phase 1 with a direct controller check; can be introduced later if readiness probes for external services or disk are needed.
-- **Database / external probes in `/health`:** Excluded from the initial health check to keep startup and liveness checks lightweight until data-layer checks add clear value.
-- **Additional domain & operational modules:** Scoped out of Phase 1 so core setup, configuration, and baseline test coverage stay focused and easy to review.
-
-## License
-
-This project is private / unlicensed unless specified otherwise.
+- `HealthModule` exposing `GET /api/v1

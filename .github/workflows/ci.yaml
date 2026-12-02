@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Lint, Build & Test
+    runs-on: ubuntu-latest
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://shelfspot:ci_dummy_password@localhost:5432/shelfspot_test
+      DB_SSL: 'false'
+      PORT: 3000
+      JWT_SECRET: ci_dummy_jwt_secret_key_at_least_32_characters_long
+      JWT_EXPIRES_IN: 4h
+      CORS_ORIGIN: http://localhost:4200
+      LOAN_DAYS: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint:ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run unit tests
+        run: npm test
